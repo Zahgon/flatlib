@@ -1,6 +1,6 @@
 """
     This file is part of flatlib - (C) FlatAngle
-    Author: João Ventura (flatangleweb@gmail.com)
+    Author: JoÃ£o Ventura (flatangleweb@gmail.com)
     
 
     This module provides useful functions for 
@@ -19,10 +19,7 @@ def _computeChart(chart, date):
     a specific date using properties from old chart.
     
     """
-    pos = chart.pos
-    hsys = chart.hsys
-    IDs = [obj.id for obj in chart.objects]
-    return Chart(date, pos, IDs=IDs, hsys=hsys)
+    pass
 
 
 def nextSolarReturn(chart, date):
@@ -30,9 +27,7 @@ def nextSolarReturn(chart, date):
     after a specific date.
     
     """
-    sun = chart.getObject(const.SUN)
-    srDate = ephem.nextSolarReturn(date, sun.lon)
-    return _computeChart(chart, srDate)
+    pass
 
 
 def prevSolarReturn(chart, date):
@@ -40,6 +35,4 @@ def prevSolarReturn(chart, date):
     before a specific date.
     
     """
-    sun = chart.getObject(const.SUN)
-    srDate = ephem.prevSolarReturn(date, sun.lon)
-    return _computeChart(chart, srDate)
+    pass

@@ -1,6 +1,6 @@
 """
     This file is part of flatlib - (C) FlatAngle
-    Author: João Ventura (flatangleweb@gmail.com)
+    Author: JoÃ£o Ventura (flatangleweb@gmail.com)
     
 
     This module implements a class to represent an 
@@ -55,40 +55,28 @@ class Chart:
 
     def copy(self):
         """ Returns a deep copy of this chart. """
-        chart = Chart.__new__(Chart)
-        chart.date = self.date
-        chart.pos = self.pos
-        chart.hsys = self.hsys
-        chart.objects = self.objects.copy()
-        chart.houses = self.houses.copy()
-        chart.angles = self.angles.copy()
-        return chart
+        pass
 
     # === Properties === #
 
     def getObject(self, ID):
         """ Returns an object from the chart. """
-        return self.objects.get(ID)
+        pass
 
     def getHouse(self, ID):
         """ Returns an house from the chart. """
-        return self.houses.get(ID)
+        pass
 
     def getAngle(self, ID):
         """ Returns an angle from the chart. """
-        return self.angles.get(ID)
+        pass
 
     def get(self, ID):
         """ Returns an object, house or angle 
         from the chart.
         
         """
-        if ID.startswith('House'):
-            return self.getHouse(ID)
-        elif ID in const.LIST_ANGLES:
-            return self.getAngle(ID)
-        else:
-            return self.getObject(ID)
+        pass
 
     # === Fixed stars === #
 
@@ -98,56 +86,31 @@ class Chart:
 
     def getFixedStar(self, ID):
         """ Returns a fixed star from the ephemeris. """
-        return ephem.getFixedStar(ID, self.date)
+        pass
 
     def getFixedStars(self):
         """ Returns a list with all fixed stars. """
-        IDs = const.LIST_FIXED_STARS
-        return ephem.getFixedStarList(IDs, self.date)
+        pass
 
     # === Houses and angles === #
 
     def isHouse1Asc(self):
         """ Returns true if House1 is the same as the Asc. """
-        house1 = self.getHouse(const.HOUSE1)
-        asc = self.getAngle(const.ASC)
-        dist = angle.closestdistance(house1.lon, asc.lon)
-        return abs(dist) < 0.0003  # 1 arc-second
+        pass
 
     def isHouse10MC(self):
         """ Returns true if House10 is the same as the MC. """
-        house10 = self.getHouse(const.HOUSE10)
-        mc = self.getAngle(const.MC)
-        dist = angle.closestdistance(house10.lon, mc.lon)
-        return abs(dist) < 0.0003  # 1 arc-second
+        pass
 
     # === Other properties === #
 
     def isDiurnal(self):
         """ Returns true if this chart is diurnal. """
-        sun = self.getObject(const.SUN)
-        mc = self.getAngle(const.MC)
-
-        # Get ecliptical positions and check if the
-        # sun is above the horizon.
-        lat = self.pos.lat
-        sunRA, sunDecl = utils.eqCoords(sun.lon, sun.lat)
-        mcRA, mcDecl = utils.eqCoords(mc.lon, 0)
-        return utils.isAboveHorizon(sunRA, sunDecl, mcRA, lat)
+        pass
 
     def getMoonPhase(self):
         """ Returns the phase of the moon. """
-        sun = self.getObject(const.SUN)
-        moon = self.getObject(const.MOON)
-        dist = angle.distance(sun.lon, moon.lon)
-        if dist < 90:
-            return const.MOON_FIRST_QUARTER
-        elif dist < 180:
-            return const.MOON_SECOND_QUARTER
-        elif dist < 270:
-            return const.MOON_THIRD_QUARTER
-        else:
-            return const.MOON_LAST_QUARTER
+        pass
 
     # === Solar returns === #
 
@@ -156,9 +119,4 @@ class Chart:
         given year. 
         
         """
-        sun = self.getObject(const.SUN)
-        date = Datetime('{0}/01/01'.format(year),
-                        '00:00',
-                        self.date.utcoffset)
-        srDate = ephem.nextSolarReturn(date, sun.lon)
-        return Chart(srDate, self.pos, hsys=self.hsys)
+        pass

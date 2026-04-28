@@ -1,6 +1,6 @@
 """
     This file is part of flatlib - (C) FlatAngle
-    Author: João Ventura (flatangleweb@gmail.com)
+    Author: JoÃ£o Ventura (flatangleweb@gmail.com)
     
     
     This module implements the ChartDynamics class for
@@ -26,10 +26,7 @@ class ChartDynamics:
 
     def inDignities(self, idA, idB):
         """ Returns the dignities of A which belong to B. """
-        objA = self.chart.get(idA)
-        info = essential.getInfo(objA.sign, objA.signlon)
-        # Should we ignore exile and fall?
-        return [dign for (dign, ID) in info.items() if ID == idB]
+        pass
 
     def receives(self, idA, idB):
         """ Returns the dignities where A receives B.
@@ -37,28 +34,19 @@ class ChartDynamics:
         dignities of A.
 
         """
-        objA = self.chart.get(idA)
-        objB = self.chart.get(idB)
-        asp = aspects.isAspecting(objB, objA, const.MAJOR_ASPECTS)
-        return self.inDignities(idB, idA) if asp else []
+        pass
 
     def disposits(self, idA, idB):
         """ Returns the dignities where A is dispositor of B. """
-        return self.inDignities(idB, idA)
+        pass
 
     def mutualReceptions(self, idA, idB):
         """ Returns all pairs of dignities in mutual reception. """
-        AB = self.receives(idA, idB)
-        BA = self.receives(idB, idA)
-        # Returns a product of both lists
-        return [(a, b) for a in AB for b in BA]
+        pass
 
     def reMutualReceptions(self, idA, idB):
         """ Returns ruler and exaltation mutual receptions. """
-        mr = self.mutualReceptions(idA, idB)
-        filter_ = ['ruler', 'exalt']
-        # Each pair of dignities must be 'ruler' or 'exalt'
-        return [(a, b) for (a, b) in mr if (a in filter_ and b in filter_)]
+        pass
 
     # === Aspects === #
 
@@ -68,21 +56,7 @@ class ChartDynamics:
         list of possible aspects. 
         
         """
-        obj = self.chart.getObject(ID)
-        res = []
-
-        for otherID in const.LIST_SEVEN_PLANETS:
-            if ID == otherID:
-                continue
-
-            otherObj = self.chart.getObject(otherID)
-            aspType = aspects.aspectType(obj, otherObj, aspList)
-            if aspType != const.NO_ASPECT:
-                res.append({
-                    'id': otherID,
-                    'asp': aspType,
-                })
-        return res
+        pass
 
     def aspectsByCat(self, ID, aspList):
         """ Returns the aspects an object makes with the
@@ -91,51 +65,14 @@ class ChartDynamics:
         Aspects must be within orb of the object.
         
         """
-        res = {
-            const.APPLICATIVE: [],
-            const.SEPARATIVE: [],
-            const.EXACT: [],
-            const.NO_MOVEMENT: []
-        }
-
-        objA = self.chart.getObject(ID)
-        valid = self.validAspects(ID, aspList)
-        for elem in valid:
-            objB = self.chart.getObject(elem['id'])
-            asp = aspects.getAspect(objA, objB, aspList)
-            role = asp.getRole(objA.id)
-            if role['inOrb']:
-                movement = role['movement']
-                res[movement].append({
-                    'id': objB.id,
-                    'asp': asp.type,
-                    'orb': asp.orb
-                })
-
-        return res
+        pass
 
     def immediateAspects(self, ID, aspList):
         """ Returns the last separation and next application
         considering a list of possible aspects.
 
         """
-        asps = self.aspectsByCat(ID, aspList)
-
-        applications = asps[const.APPLICATIVE]
-        separations = asps[const.SEPARATIVE]
-        exact = asps[const.EXACT]
-
-        # Get applications and separations sorted by orb
-
-        applications = applications + [val for val in exact if val['orb'] >= 0]
-
-        applications = sorted(applications, key=lambda var: var['orb'])
-        separations = sorted(separations, key=lambda var: var['orb'])
-
-        return (
-            separations[0] if separations else None,
-            applications[0] if applications else None
-        )
+        pass
 
     def isVOC(self, ID):
         """ Returns if a planet is Void of Course.
@@ -143,7 +80,4 @@ class ChartDynamics:
         ignoring the sign status (associate or dissociate).
         
         """
-        asps = self.aspectsByCat(ID, const.MAJOR_ASPECTS)
-        applications = asps[const.APPLICATIVE]
-        exacts = asps[const.EXACT]
-        return len(applications) == 0 and len(exacts) == 0
+        pass

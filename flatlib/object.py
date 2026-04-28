@@ -1,6 +1,6 @@
 """
     This file is part of flatlib - (C) FlatAngle
-    Author: João Ventura (flatangleweb@gmail.com)
+    Author: JoÃ£o Ventura (flatangleweb@gmail.com)
     
 
     This module implements classes to represent 
@@ -37,13 +37,11 @@ class GenericObject:
     @classmethod
     def fromDict(cls, _dict):
         """ Builds instance from dictionary of properties. """
-        obj = cls()
-        obj.__dict__.update(_dict)
-        return obj
+        pass
 
     def copy(self):
         """ Returns a deep copy of this object. """
-        return self.fromDict(self.__dict__)
+        pass
 
     def __str__(self):
         return '<%s %s %s>' % (
@@ -56,41 +54,32 @@ class GenericObject:
 
     def orb(self):
         """ Returns the orb of this object. """
-        return -1.0
+        pass
 
     def isPlanet(self):
         """ Returns if this object is a planet. """
-        return self.type == const.OBJ_PLANET
+        pass
 
     def eqCoords(self, zerolat=False):
         """ Returns the Equatorial Coordinates of this object. 
         Receives a boolean parameter to consider a zero latitude. 
         
         """
-        lat = 0.0 if zerolat else self.lat
-        return utils.eqCoords(self.lon, lat)
+        pass
 
     # === Functions === #
 
     def relocate(self, lon):
         """ Relocates this object to a new longitude. """
-        self.lon = angle.norm(lon)
-        self.signlon = self.lon % 30
-        self.sign = const.LIST_SIGNS[int(self.lon / 30.0)]
+        pass
 
     def antiscia(self):
         """ Returns antiscia object. """
-        obj = self.copy()
-        obj.type = const.OBJ_GENERIC
-        obj.relocate(360 - obj.lon + 180)
-        return obj
+        pass
 
     def cantiscia(self):
         """ Returns contra-antiscia object. """
-        obj = self.copy()
-        obj.type = const.OBJ_GENERIC
-        obj.relocate(360 - obj.lon)
-        return obj
+        pass
 
 
 # -------------------- #
@@ -121,53 +110,48 @@ class Object(GenericObject):
 
     def orb(self):
         """ Returns the orb of this object. """
-        return props.object.orb[self.id]
+        pass
 
     def meanMotion(self):
         """ Returns the mean daily motion of this object. """
-        return props.object.meanMotion[self.id]
+        pass
 
     def movement(self):
         """ Returns if this object is direct, retrograde 
         or stationary. 
         
         """
-        if abs(self.lonspeed) < 0.0003:
-            return const.STATIONARY
-        elif self.lonspeed > 0:
-            return const.DIRECT
-        else:
-            return const.RETROGRADE
+        pass
 
     def gender(self):
         """ Returns the gender of this object. """
-        return props.object.gender[self.id]
+        pass
 
     def faction(self):
         """ Returns the faction of this object. """
-        return props.object.faction[self.id]
+        pass
 
     def element(self):
         """ Returns the element of this object. """
-        return props.object.element[self.id]
+        pass
 
     # === Functions === #
 
     def isDirect(self):
         """ Returns if this object is in direct motion. """
-        return self.movement() == const.DIRECT
+        pass
 
     def isRetrograde(self):
         """ Returns if this object is in retrograde motion. """
-        return self.movement() == const.RETROGRADE
+        pass
 
     def isStationary(self):
         """ Returns if this object is stationary. """
-        return self.movement() == const.STATIONARY
+        pass
 
     def isFast(self):
         """ Returns if this object is in fast motion. """
-        return abs(self.lonspeed) >= self.meanMotion()
+        pass
 
 
 # ------------------ #
@@ -196,33 +180,32 @@ class House(GenericObject):
 
     def num(self):
         """ Returns the number of this house [1..12]. """
-        return int(self.id[5:])
+        pass
 
     def condition(self):
         """ Returns the condition of this house. 
         The house can be angular, succedent or cadent.
     
         """
-        return props.house.condition[self.id]
+        pass
 
     def gender(self):
         """ Returns the gender of this house. """
-        return props.house.gender[self.id]
+        pass
 
     # === Functions === #
 
     def isAboveHorizon(self):
         """ Returns true if this house is above horizon. """
-        return self.id in props.house.aboveHorizon
+        pass
 
     def inHouse(self, lon):
         """ Returns if a longitude belongs to this house. """
-        dist = angle.distance(self.lon + House._OFFSET, lon)
-        return dist < self.size
+        pass
 
     def hasObject(self, obj):
         """ Returns true if an object is in this house. """
-        return self.inHouse(obj.lon)
+        pass
 
 
 # ------------------ #
@@ -251,10 +234,7 @@ class FixedStar(GenericObject):
 
     def orb(self):
         """ Returns the orb of this fixed star. """
-        for (mag, orb) in FixedStar._ORBS:
-            if self.mag < mag:
-                return orb
-        return 0.5
+        pass
 
     # === Functions === #
 
@@ -263,5 +243,4 @@ class FixedStar(GenericObject):
         Fixed stars only aspect by conjunctions. 
         
         """
-        dist = angle.closestdistance(self.lon, obj.lon)
-        return abs(dist) < self.orb()
+        pass

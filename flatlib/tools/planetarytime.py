@@ -1,6 +1,6 @@
 """
     This file is part of flatlib - (C) FlatAngle
-    Author: João Ventura (flatangleweb@gmail.com)
+    Author: JoÃ£o Ventura (flatangleweb@gmail.com)
     
     
     This module provides useful functions for handling 
@@ -58,8 +58,7 @@ def nthRuler(n, dow):
     by day of week. Both arguments are zero based.
     
     """
-    index = (dow * 24 + n) % 7
-    return ROUND_LIST[index]
+    pass
 
 
 def hourTable(date, pos):
@@ -71,35 +70,12 @@ def hourTable(date, pos):
     are like (startJD, endJD, ruler).
     
     """
-
-    lastSunrise = ephem.lastSunrise(date, pos)
-    middleSunset = ephem.nextSunset(lastSunrise, pos)
-    nextSunrise = ephem.nextSunrise(date, pos)
-    table = []
-
-    # Create diurnal hour sequence
-    length = (middleSunset.jd - lastSunrise.jd) / 12.0
-    for i in range(12):
-        start = lastSunrise.jd + i * length
-        end = start + length
-        ruler = nthRuler(i, lastSunrise.date.dayofweek())
-        table.append([start, end, ruler])
-
-    # Create nocturnal hour sequence
-    length = (nextSunrise.jd - middleSunset.jd) / 12.0
-    for i in range(12):
-        start = middleSunset.jd + i * length
-        end = start + length
-        ruler = nthRuler(i + 12, lastSunrise.date.dayofweek())
-        table.append([start, end, ruler])
-
-    return table
+    pass
 
 
 def getHourTable(date, pos):
     """ Returns an HourTable object. """
-    table = hourTable(date, pos)
-    return HourTable(table, date)
+    pass
 
 
 # ------------------- #
@@ -119,65 +95,39 @@ class HourTable:
 
     def index(self, date):
         """ Returns the index of a date in the table. """
-        for (i, (start, end, ruler)) in enumerate(self.table):
-            if start <= date.jd <= end:
-                return i
-        return None
+        pass
 
     # === Properties === #
 
     def dayRuler(self):
         """ Returns the current day ruler. """
-        return self.table[0][2]
+        pass
 
     def nightRuler(self):
         """ Returns the current night ruler. """
-        return self.table[12][2]
+        pass
 
     def currRuler(self):
         """ Returns the current day or night 
         ruler considering if it's day or night.
         
         """
-        if self.currIndex < 12:
-            return self.dayRuler()
-        else:
-            return self.nightRuler()
+        pass
 
     def hourRuler(self):
         """ Returns the current hour ruler. """
-        return self.table[self.currIndex][2]
+        pass
 
     def currInfo(self):
         """ Returns information about the current
         planetary time.
         
         """
-        return self.indexInfo(self.currIndex)
+        pass
 
     def indexInfo(self, index):
         """ Returns information about a specific 
         planetary time. 
         
         """
-        entry = self.table[index]
-        info = {
-            # Default is diurnal
-            'mode': 'Day',
-            'ruler': self.dayRuler(),
-            'dayRuler': self.dayRuler(),
-            'nightRuler': self.nightRuler(),
-            'hourRuler': entry[2],
-            'hourNumber': index + 1,
-            'tableIndex': index,
-            'start': Datetime.fromJD(entry[0], self.date.utcoffset),
-            'end': Datetime.fromJD(entry[1], self.date.utcoffset)
-        }
-        if index >= 12:
-            # Set information as nocturnal
-            info.update({
-                'mode': 'Night',
-                'ruler': info['nightRuler'],
-                'hourNumber': index + 1 - 12
-            })
-        return info
+        pass

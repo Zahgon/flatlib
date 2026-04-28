@@ -1,6 +1,6 @@
 """
     This file is part of flatlib - (C) FlatAngle
-    Author: João Ventura (flatangleweb@gmail.com)
+    Author: JoÃ£o Ventura (flatangleweb@gmail.com)
     
     
     This module implements some utility functions for
@@ -40,27 +40,12 @@ CHAIZ = 'Contra-Haiz'
 
 def sunRelation(obj, sun):
     """ Returns an object's relation with the sun. """
-    if obj.id == const.SUN:
-        return None
-    dist = abs(angle.closestdistance(sun.lon, obj.lon))
-    if dist < 0.2833:
-        return CAZIMI
-    elif dist < 8.0:
-        return COMBUST
-    elif dist < 16.0:
-        return UNDER_SUN
-    else:
-        return None
+    pass
 
 
 def light(obj, sun):
     """ Returns if an object is augmenting or diminishing light. """
-    dist = angle.distance(sun.lon, obj.lon)
-    faster = sun if sun.lonspeed > obj.lonspeed else obj
-    if faster == sun:
-        return LIGHT_DIMINISHING if dist < 180 else LIGHT_AUGMENTING
-    else:
-        return LIGHT_AUGMENTING if dist < 180 else LIGHT_DIMINISHING
+    pass
 
 
 def orientality(obj, sun):
@@ -68,64 +53,17 @@ def orientality(obj, sun):
     occidental to the sun. 
     
     """
-    dist = angle.distance(sun.lon, obj.lon)
-    return OCCIDENTAL if dist < 180 else ORIENTAL
+    pass
 
 
 def viaCombusta(obj):
     """ Returns if an object is in the Via Combusta. """
-    return 195 < obj.lon < 225
+    pass
 
 
 def haiz(obj, chart):
     """ Returns if an object is in Haiz. """
-    objGender = obj.gender()
-    objFaction = obj.faction()
-
-    if obj.id == const.MERCURY:
-        # Gender and faction of mercury depends on orientality
-        sun = chart.getObject(const.SUN)
-        orientalityM = orientality(obj, sun)
-        if orientalityM == ORIENTAL:
-            objGender = const.MASCULINE
-            objFaction = const.DIURNAL
-        else:
-            objGender = const.FEMININE
-            objFaction = const.NOCTURNAL
-
-    # Object gender match sign gender?
-    signGender = props.sign.gender[obj.sign]
-    genderConformity = (objGender == signGender)
-
-    # Match faction
-    factionConformity = False
-    diurnalChart = chart.isDiurnal()
-
-    if obj.id == const.SUN and not diurnalChart:
-        # Sun is in conformity only when above horizon
-        factionConformity = False
-    else:
-        # Get list of houses in the chart's diurnal faction
-        if diurnalChart:
-            diurnalFaction = props.house.aboveHorizon
-            nocturnalFaction = props.house.belowHorizon
-        else:
-            diurnalFaction = props.house.belowHorizon
-            nocturnalFaction = props.house.aboveHorizon
-
-        # Get the object's house and match factions
-        objHouse = chart.houses.getObjectHouse(obj)
-        if (objFaction == const.DIURNAL and objHouse.id in diurnalFaction or
-                objFaction == const.NOCTURNAL and objHouse.id in nocturnalFaction):
-            factionConformity = True
-
-    # Match things
-    if (genderConformity and factionConformity):
-        return HAIZ
-    elif (not genderConformity and not factionConformity):
-        return CHAIZ
-    else:
-        return None
+    pass
 
 
 # ---------------------------- #
@@ -165,59 +103,53 @@ class AccidentalDignity:
 
     def house(self):
         """ Returns the object's house. """
-        house = self.chart.houses.getObjectHouse(self.obj)
-        return house
+        pass
 
     def houseScore(self):
         """ Returns the score of the object's house. """
-        house = self.house()
-        return HOUSE_SCORES[house.id]
+        pass
 
     # === Relation with Sun === #
 
     def sunRelation(self):
         """ Returns the relation of the object with the sun. """
-        sun = self.chart.getObject(const.SUN)
-        return sunRelation(self.obj, sun)
+        pass
 
     def isCazimi(self):
-        return self.sunRelation() == CAZIMI
+        pass
 
     def isUnderSun(self):
-        return self.sunRelation() == UNDER_SUN
+        pass
 
     def isCombust(self):
-        return self.sunRelation() == COMBUST
+        pass
 
     def light(self):
         """ Returns if object is augmenting or diminishing its 
         light.
         
         """
-        sun = self.chart.getObject(const.SUN)
-        return light(self.obj, sun)
+        pass
 
     def isAugmentingLight(self):
-        return self.light() == LIGHT_AUGMENTING
+        pass
 
     def orientality(self):
         """ Returns the orientality of the object. """
-        sun = self.chart.getObject(const.SUN)
-        return orientality(self.obj, sun)
+        pass
 
     def isOriental(self):
-        return self.orientality() == ORIENTAL
+        pass
 
     # === Joys === #
 
     def inHouseJoy(self):
         """ Returns if the object is in its house of joy. """
-        house = self.house()
-        return props.object.houseJoy[self.obj.id] == house.id
+        pass
 
     def inSignJoy(self):
         """ Returns if the object is in its sign of joy. """
-        return props.object.signJoy[self.obj.id] == self.obj.sign
+        pass
 
     # === Mutual Receptions === #
 
@@ -227,14 +159,7 @@ class AccidentalDignity:
         It only includes ruler and exaltation receptions.
         
         """
-        planets = copy(const.LIST_SEVEN_PLANETS)
-        planets.remove(self.obj.id)
-        mrs = {}
-        for ID in planets:
-            mr = self.dyn.reMutualReceptions(self.obj.id, ID)
-            if mr:
-                mrs[ID] = mr
-        return mrs
+        pass
 
     def eqMutualReceptions(self):
         """ Returns a list with mutual receptions with the 
@@ -245,13 +170,7 @@ class AccidentalDignity:
         exalt-exalt mutual receptions
         
         """
-        mrs = self.reMutualReceptions()
-        res = []
-        for ID, receptions in mrs.items():
-            for pair in receptions:
-                if pair[0] == pair[1]:
-                    res.append(pair[0])
-        return res
+        pass
 
     # === Aspects to benefics and malefics === #
 
@@ -262,44 +181,21 @@ class AccidentalDignity:
         if in aspList.
         
         """
-        res = []
-
-        for otherID in IDs:
-            # Ignore same 
-            if otherID == self.obj.id:
-                continue
-
-            # Get aspects to the other object
-            otherObj = self.chart.getObject(otherID)
-            asp = aspects.getAspect(self.obj, otherObj, aspList)
-
-            if asp.type == const.NO_ASPECT:
-                continue
-            elif asp.type == const.CONJUNCTION:
-                res.append(asp.type)
-            else:
-                # Only exact or applicative aspects
-                movement = asp.movement()
-                if movement in [const.EXACT, const.APPLICATIVE]:
-                    res.append(asp.type)
-
-        return res
+        pass
 
     def aspectBenefics(self):
         """ Returns a list with the good aspects the object 
         makes to the benefics.
         
         """
-        benefics = [const.VENUS, const.JUPITER]
-        return self.__aspectLists(benefics, aspList=[0, 60, 120])
+        pass
 
     def aspectMalefics(self):
         """ Returns a list with the bad aspects the object
         makes to the malefics.
         
         """
-        malefics = [const.MARS, const.SATURN]
-        return self.__aspectLists(malefics, aspList=[0, 90, 180])
+        pass
 
     # == Application and Separation from benefics and malefics == #
 
@@ -313,64 +209,48 @@ class AccidentalDignity:
         a snapshot of the chart and not its astronomical movement.
         
         """
-        sep, app = self.dyn.immediateAspects(self.obj.id, aspList)
-        if sep is None or app is None:
-            return False
-        else:
-            sepCondition = sep['id'] in IDs
-            appCondition = app['id'] in IDs
-            return sepCondition == appCondition == True
+        pass
 
     def isAuxilied(self):
         """ Returns if the object is separating and applying to 
         a benefic considering good aspects.
         
         """
-        benefics = [const.VENUS, const.JUPITER]
-        return self.__sepApp(benefics, aspList=[0, 60, 120])
+        pass
 
     def isSurrounded(self):
         """ Returns if the object is separating and applying to 
         a malefic considering bad aspects.
         
         """
-        malefics = [const.MARS, const.SATURN]
-        return self.__sepApp(malefics, aspList=[0, 90, 180])
+        pass
 
     # === Aspects to Moon Nodes === #
 
     def isConjNorthNode(self):
         """ Returns if object is conjunct north node. """
-        node = self.chart.getObject(const.NORTH_NODE)
-        return aspects.hasAspect(self.obj, node, aspList=[0])
+        pass
 
     def isConjSouthNode(self):
         """ Returns if object is conjunct south node. """
-        node = self.chart.getObject(const.SOUTH_NODE)
-        return aspects.hasAspect(self.obj, node, aspList=[0])
+        pass
 
     # === Void of Course, Feral and Haiz === #
 
     def isVoc(self):
         """ Return if the object is Void of Course. """
-        return self.dyn.isVOC(self.obj.id)
+        pass
 
     def isFeral(self):
         """ Returns true if the object does not have any 
         aspects.
         
         """
-        planets = copy(const.LIST_SEVEN_PLANETS)
-        planets.remove(self.obj.id)
-        for otherID in planets:
-            otherObj = self.chart.getObject(otherID)
-            if aspects.hasAspect(self.obj, otherObj, const.MAJOR_ASPECTS):
-                return False
-        return True
+        pass
 
     def haiz(self):
         """ Returns the object haiz. """
-        return haiz(self.obj, self.chart)
+        pass
 
     # === Scores === #
 
@@ -379,101 +259,15 @@ class AccidentalDignity:
         as dict. 
         
         """
-        obj = self.obj
-        score = {}
-
-        # Peregrine
-        isPeregrine = essential.isPeregrine(obj.id, obj.sign, obj.signlon)
-        score['peregrine'] = -5 if isPeregrine else 0
-
-        # Ruler-Ruler and Exalt-Exalt mutual receptions
-        mr = self.eqMutualReceptions()
-        score['mr_ruler'] = +5 if 'ruler' in mr else 0
-        score['mr_exalt'] = +4 if 'exalt' in mr else 0
-
-        # House scores
-        score['house'] = self.houseScore()
-
-        # Joys
-        score['joy_sign'] = +3 if self.inSignJoy() else 0
-        score['joy_house'] = +2 if self.inHouseJoy() else 0
-
-        # Relations with sun
-        score['cazimi'] = +5 if self.isCazimi() else 0
-        score['combust'] = -6 if self.isCombust() else 0
-        score['under_sun'] = -4 if self.isUnderSun() else 0
-        score['no_under_sun'] = 0
-        if obj.id != const.SUN and not self.sunRelation():
-            score['no_under_sun'] = +5
-
-        # Light
-        score['light'] = 0
-        if obj.id != const.SUN:
-            score['light'] = +1 if self.isAugmentingLight() else -1
-
-        # Orientality
-        score['orientality'] = 0
-        if obj.id in [const.SATURN, const.JUPITER, const.MARS]:
-            score['orientality'] = +2 if self.isOriental() else -2
-        elif obj.id in [const.VENUS, const.MERCURY, const.MOON]:
-            score['orientality'] = -2 if self.isOriental() else +2
-
-        # Moon nodes
-        score['north_node'] = -3 if self.isConjNorthNode() else 0
-        score['south_node'] = -5 if self.isConjSouthNode() else 0
-
-        # Direction and speed
-        score['direction'] = 0
-        if obj.id not in [const.SUN, const.MOON]:
-            score['direction'] = +4 if obj.isDirect() else -5
-        score['speed'] = +2 if obj.isFast() else -2
-
-        # Aspects to benefics
-        aspBen = self.aspectBenefics()
-        score['benefic_asp0'] = +5 if const.CONJUNCTION in aspBen else 0
-        score['benefic_asp120'] = +4 if const.TRINE in aspBen else 0
-        score['benefic_asp60'] = +3 if const.SEXTILE in aspBen else 0
-
-        # Aspects to malefics
-        aspMal = self.aspectMalefics()
-        score['malefic_asp0'] = -5 if const.CONJUNCTION in aspMal else 0
-        score['malefic_asp180'] = -4 if const.OPPOSITION in aspMal else 0
-        score['malefic_asp90'] = -3 if const.SQUARE in aspMal else 0
-
-        # Auxily and Surround
-        score['auxilied'] = +5 if self.isAuxilied() else 0
-        score['surround'] = -5 if self.isSurrounded() else 0
-
-        # Voc and Feral
-        score['feral'] = -3 if self.isFeral() else 0
-        score['void'] = -2 if (self.isVoc() and score['feral'] == 0) else 0
-
-        # Haiz
-        haiz = self.haiz()
-        score['haiz'] = 0
-        if haiz == HAIZ:
-            score['haiz'] = +3
-        elif haiz == CHAIZ:
-            score['haiz'] = -2
-
-        # Moon via combusta
-        score['viacombusta'] = 0
-        if obj.id == const.MOON and viaCombusta(obj):
-            score['viacombusta'] = -2
-
-        return score
+        pass
 
     def getActiveProperties(self):
         """ Returns the non-zero accidental dignities. """
-        score = self.getScoreProperties()
-        return {key: value for (key, value) in score.items()
-                if value != 0}
+        pass
 
     def score(self):
         """ Returns the sum of the accidental dignities
         score.
         
         """
-        if not self.scoreProperties:
-            self.scoreProperties = self.getScoreProperties()
-        return sum(self.scoreProperties.values())
+        pass

@@ -1,6 +1,6 @@
 """
     This file is part of flatlib - (C) FlatAngle
-    Author: João Ventura (flatangleweb@gmail.com)
+    Author: JoÃ£o Ventura (flatangleweb@gmail.com)
     
     
     This module defines relevant tables, such as
@@ -479,12 +479,4 @@ def termLons(TERMS):
     of all terms.
     
     """
-    res = []
-    for i, sign in enumerate(SIGN_LIST):
-        termList = TERMS[sign]
-        res.extend([
-                       ID,
-                       sign,
-                       start + 30 * i,
-                   ] for (ID, start, end) in termList)
-    return res
+    pass

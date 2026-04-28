@@ -1,6 +1,6 @@
 """
     This file is part of flatlib - (C) FlatAngle
-    Author: João Ventura (flatangleweb@gmail.com)
+    Author: JoÃ£o Ventura (flatangleweb@gmail.com)
     
 
     This module provides functions and classes for handling 
@@ -24,27 +24,12 @@ JULIAN = 1
 
 def dateJDN(year, month, day, calendar):
     """ Converts date to Julian Day Number. """
-    a = (14 - month) // 12
-    y = year + 4800 - a
-    m = month + 12 * a - 3
-    if calendar == GREGORIAN:
-        return day + (153 * m + 2) // 5 + 365 * y + y // 4 - y // 100 + y // 400 - 32045
-    else:
-        return day + (153 * m + 2) // 5 + 365 * y + y // 4 - 32083
+    pass
 
 
 def jdnDate(jdn):
     """ Converts Julian Day Number to Gregorian date. """
-    a = jdn + 32044
-    b = (4 * a + 3) // 146097
-    c = a - (146097 * b) // 4
-    d = (4 * c + 3) // 1461
-    e = c - (1461 * d) // 4
-    m = (5 * e + 2) // 153
-    day = e + 1 - (153 * m + 2) // 5
-    month = m + 3 - 12 * (m // 10)
-    year = 100 * b + d - 4800 + m // 10
-    return [year, month, day]
+    pass
 
 
 # ------------------ #
@@ -77,25 +62,19 @@ class Date:
 
     def dayofweek(self):
         """ Returns the day of week starting on Sunday as zero. """
-        return (self.jdn + 1) % 7
+        pass
 
     def date(self):
         """ Returns date as list [yyyy,mm,dd]. """
-        return jdnDate(self.jdn)
+        pass
 
     def toList(self):
         """ Returns date as signed list. """
-        date = self.date()
-        sign = '+' if date[0] >= 0 else '-'
-        date[0] = abs(date[0])
-        return list(sign) + date
+        pass
 
     def toString(self):
         """ Returns date as string. """
-        slist = self.toList()
-        sign = '' if slist[0] == '+' else '-'
-        string = '/'.join(['%02d' % v for v in slist[1:]])
-        return sign + string
+        pass
 
     def __str__(self):
         return '<%s>' % self.toString()
@@ -123,32 +102,19 @@ class Time:
         an offset Time object.
         
         """
-        newTime = (self.value - utcoffset.value) % 24
-        return Time(newTime)
+        pass
 
     def time(self):
         """ Returns time as list [hh,mm,ss]. """
-        slist = self.toList()
-        if slist[0] == '-':
-            slist[1] *= -1
-            # We must do a trick if we want to 
-            # make negative zeros explicit
-            if slist[1] == -0:
-                slist[1] = -0.0
-        return slist[1:]
+        pass
 
     def toList(self):
         """ Returns time as signed list. """
-        slist = angle.toList(self.value)
-        # Keep hours in 0..23
-        slist[1] = slist[1] % 24
-        return slist
+        pass
 
     def toString(self):
         """ Returns time as string. """
-        slist = self.toList()
-        string = angle.slistStr(slist)
-        return string if slist[0] == '-' else string[1:]
+        pass
 
     def __str__(self):
         return '<%s>' % self.toString()
@@ -193,18 +159,11 @@ class Datetime:
     @staticmethod
     def fromJD(jd, utcoffset):
         """ Builds a Datetime object given a jd and utc offset. """
-        if not isinstance(utcoffset, Time):
-            utcoffset = Time(utcoffset)
-        localJD = jd + utcoffset.value / 24.0
-        date = Date(round(localJD))
-        time = Time((localJD + 0.5 - date.jdn) * 24)
-        return Datetime(date, time, utcoffset)
+        pass
 
     def getUTC(self):
         """ Returns this Datetime localized for UTC. """
-        timeUTC = self.time.getUTC(self.utcoffset)
-        dateUTC = Date(round(self.jd))
-        return Datetime(dateUTC, timeUTC)
+        pass
 
     def __str__(self):
         return '<%s %s %s>' % (self.date.toString(),

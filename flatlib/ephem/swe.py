@@ -1,6 +1,6 @@
 """
     This file is part of flatlib - (C) FlatAngle
-    Author: João Ventura (flatangleweb@gmail.com)
+    Author: JoÃ£o Ventura (flatangleweb@gmail.com)
     
     
     This module implements a simple interface with the C 
@@ -61,22 +61,12 @@ def setPath(path):
 
 def sweObject(obj, jd):
     """ Returns an object from the Ephemeris. """
-    sweObj = SWE_OBJECTS[obj]
-    sweList, flg = swisseph.calc_ut(jd, sweObj)
-    return {
-        'id': obj,
-        'lon': sweList[0],
-        'lat': sweList[1],
-        'lonspeed': sweList[3],
-        'latspeed': sweList[4]
-    }
+    pass
 
 
 def sweObjectLon(obj, jd):
     """ Returns the longitude of an object. """
-    sweObj = SWE_OBJECTS[obj]
-    sweList, flg = swisseph.calc_ut(jd, sweObj)
-    return sweList[0]
+    pass
 
 
 def sweNextTransit(obj, jd, lat, lon, flag):
@@ -84,48 +74,19 @@ def sweNextTransit(obj, jd, lat, lon, flag):
     an object. The flag should be 'RISE' or 'SET'. 
     
     """
-    sweObj = SWE_OBJECTS[obj]
-    flag = swisseph.CALC_RISE if flag == 'RISE' else swisseph.CALC_SET
-    trans = swisseph.rise_trans(jd, sweObj, lon, lat, 0, 0, 0, flag)
-    return trans[1][0]
+    pass
 
 
 # === Houses and angles === #
 
 def sweHouses(jd, lat, lon, hsys):
     """ Returns lists of houses and angles. """
-    hsys = SWE_HOUSESYS[hsys]
-    hlist, ascmc = swisseph.houses(jd, lat, lon, hsys)
-    # Add first house to the end of 'hlist' so that we
-    # can compute house sizes with an iterator 
-    hlist += (hlist[0],)
-    houses = [
-        {
-            'id': const.LIST_HOUSES[i],
-            'lon': hlist[i],
-            'size': angle.distance(hlist[i], hlist[i + 1])
-        } for i in range(12)
-    ]
-    angles = [
-        {'id': const.ASC, 'lon': ascmc[0]},
-        {'id': const.MC, 'lon': ascmc[1]},
-        {'id': const.DESC, 'lon': angle.norm(ascmc[0] + 180)},
-        {'id': const.IC, 'lon': angle.norm(ascmc[1] + 180)}
-    ]
-    return (houses, angles)
+    pass
 
 
 def sweHousesLon(jd, lat, lon, hsys):
     """ Returns lists with house and angle longitudes. """
-    hsys = SWE_HOUSESYS[hsys]
-    hlist, ascmc = swisseph.houses(jd, lat, lon, hsys)
-    angles = [
-        ascmc[0],
-        ascmc[1],
-        angle.norm(ascmc[0] + 180),
-        angle.norm(ascmc[1] + 180)
-    ]
-    return (hlist, angles)
+    pass
 
 
 # === Fixed stars === #
@@ -136,43 +97,16 @@ def sweHousesLon(jd, lat, lon, hsys):
 
 def sweFixedStar(star, jd):
     """ Returns a fixed star from the Ephemeris. """
-    sweList, stnam, flg = swisseph.fixstar2_ut(star, jd)
-    mag = swisseph.fixstar2_mag(star)
-    return {
-        'id': star,
-        'mag': mag,
-        'lon': sweList[0],
-        'lat': sweList[1]
-    }
+    pass
 
 
 # === Eclipses === #
 
 def solarEclipseGlobal(jd, backward):
     """ Returns the jd details of previous or next global solar eclipse. """
-
-    sweList = swisseph.sol_eclipse_when_glob(jd, backward=backward)
-    return {
-        'maximum': sweList[1][0],
-        'begin': sweList[1][2],
-        'end': sweList[1][3],
-        'totality_begin': sweList[1][4],
-        'totality_end': sweList[1][5],
-        'center_line_begin': sweList[1][6],
-        'center_line_end': sweList[1][7],
-    }
+    pass
 
 
 def lunarEclipseGlobal(jd, backward):
     """ Returns the jd details of previous or next global lunar eclipse. """
-
-    sweList = swisseph.lun_eclipse_when(jd, backward=backward)
-    return {
-        'maximum': sweList[1][0],
-        'partial_begin': sweList[1][2],
-        'partial_end': sweList[1][3],
-        'totality_begin': sweList[1][4],
-        'totality_end': sweList[1][5],
-        'penumbral_begin': sweList[1][6],
-        'penumbral_end': sweList[1][7],
-    }
+    pass

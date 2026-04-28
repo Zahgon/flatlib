@@ -1,6 +1,6 @@
 """
     This file is part of flatlib - (C) FlatAngle
-    Author: João Ventura (flatangleweb@gmail.com)
+    Author: JoÃ£o Ventura (flatangleweb@gmail.com)
     
     
     This module provides useful functions for computing 
@@ -150,36 +150,14 @@ FORMULAS[PARS_HORSEMANSHIP] = [
 
 def objLon(ID, chart):
     """ Returns the longitude of an object. """
-    if ID.startswith('$R'):
-        # Return Ruler
-        ID = ID[2:]
-        obj = chart.get(ID)
-        rulerID = essential.ruler(obj.sign)
-        ruler = chart.getObject(rulerID)
-        return ruler.lon
-    elif ID.startswith('Pars'):
-        # Return an arabic part
-        return partLon(ID, chart)
-    else:
-        # Return an object
-        obj = chart.get(ID)
-        return obj.lon
+    pass
 
 
 def partLon(ID, chart):
     """ Returns the longitude of an arabic part. """
-    # Get diurnal or nocturnal formula
-    abc = FORMULAS[ID][0] if chart.isDiurnal() else FORMULAS[ID][1]
-    a = objLon(abc[0], chart)
-    b = objLon(abc[1], chart)
-    c = objLon(abc[2], chart)
-    return c + b - a
+    pass
 
 
 def getPart(ID, chart):
     """ Returns an Arabic Part. """
-    obj = GenericObject()
-    obj.id = ID
-    obj.type = const.OBJ_ARABIC_PART
-    obj.relocate(partLon(ID, chart))
-    return obj
+    pass

@@ -1,6 +1,6 @@
 """
     This file is part of flatlib - (C) FlatAngle
-    Author: João Ventura (flatangleweb@gmail.com)
+    Author: JoÃ£o Ventura (flatangleweb@gmail.com)
     
 
     This module provides functions and a class for handling 
@@ -30,19 +30,12 @@ def toFloat(value):
     Accepts angles and strings such as "12W30:00".
     
     """
-    if isinstance(value, str):
-        # Find lat/lon char in string and insert angle sign
-        value = value.upper()
-        for char in ['N', 'S', 'E', 'W']:
-            if char in value:
-                value = SIGN[char] + value.replace(char, ':')
-                break
-    return angle.toFloat(value)
+    pass
 
 
 def toList(value):
     """ Converts angle float to signed list. """
-    return angle.toList(value)
+    pass
 
 
 def toString(value, mode):
@@ -50,11 +43,7 @@ def toString(value, mode):
     Mode refers to LAT/LON.
     
     """
-    string = angle.toString(value)
-    sign = string[0]
-    separator = CHAR[mode][sign]
-    string = string.replace(':', separator, 1)
-    return string[1:]
+    pass
 
 
 # ------------------ #
@@ -77,17 +66,11 @@ class GeoPos:
 
     def slists(self):
         """ Return lat/lon as signed lists. """
-        return [
-            toList(self.lat),
-            toList(self.lon)
-        ]
+        pass
 
     def strings(self):
         """ Return lat/lon as strings. """
-        return [
-            toString(self.lat, LAT),
-            toString(self.lon, LON)
-        ]
+        pass
 
     def __str__(self):
         strings = self.strings()

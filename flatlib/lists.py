@@ -1,6 +1,6 @@
 """
     This file is part of flatlib - (C) FlatAngle
-    Author: João Ventura (flatangleweb@gmail.com)
+    Author: JoÃ£o Ventura (flatangleweb@gmail.com)
     
 
     This module provides classes for handling lists of 
@@ -36,16 +36,15 @@ class GenericList:
 
     def add(self, obj):
         """ Adds an object to this list. """
-        self.content[obj.id] = obj
+        pass
 
     def get(self, ID):
         """ Retrieves an object from this list. """
-        return self.content[ID]
+        pass
 
     def copy(self):
         """ Returns a deep copy of this list. """
-        values = [obj.copy() for obj in self]
-        return GenericList(values)
+        pass
 
     def __iter__(self):
         """ Returns an iterator to this list. """
@@ -61,19 +60,14 @@ class ObjectList(GenericList):
 
     def getObjectsInHouse(self, house):
         """ Returns a list with all objects in a house. """
-        res = [obj for obj in self if house.hasObject(obj)]
-        return ObjectList(res)
+        pass
 
     def getObjectsAspecting(self, point, aspList):
         """ Returns a list of objects aspecting a point 
         considering a list of possible aspects.
         
         """
-        res = []
-        for obj in self:
-            if obj.isPlanet() and aspects.isAspecting(obj, point, aspList):
-                res.append(obj)
-        return ObjectList(res)
+        pass
 
 
 # ---------------- #
@@ -85,14 +79,11 @@ class HouseList(GenericList):
 
     def getHouseByLon(self, lon):
         """ Returns a house given a longitude. """
-        for house in self:
-            if house.inHouse(lon):
-                return house
-        return None
+        pass
 
     def getObjectHouse(self, obj):
         """ Returns the house where an object is located. """
-        return self.getHouseByLon(obj.lon)
+        pass
 
 
 # ----------------- #
